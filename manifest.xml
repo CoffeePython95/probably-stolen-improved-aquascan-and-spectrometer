@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>improved_aquascan_and_spectrometer</ID>
+  <Name>Improved Aquascan &amp; Spectrometer</Name>
+  <Author>PtrkPtrk</Author>
+  <ModVersion>1.0.0</ModVersion>
+  <Description>Overnight composition forecasts, composition bars, machine/tap targeting and temporary tap samples for the aquascan and composition spectrometer.</Description>
+  <GameVersions>
+    <Version>0.46D</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>ImprovedAquascanAndSpectrometer.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>
