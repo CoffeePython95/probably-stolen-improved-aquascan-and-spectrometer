@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -904,7 +905,7 @@ internal static class WaterScannerForecast
             bool pctChanged = Math.Abs(afterPct - beforePct) > 0.0005;
 
             string beforeVolume = WaterScannerUIManager.FormatAmount((int)beforeAmount);
-            contaminantTMP.text += liquid.displayName + ": " + beforeVolume + " (" + beforePct.ToString("F2") + "%)\n";
+            contaminantTMP.text += liquid.displayName + ": " + beforeVolume + " (" + FormatPct(beforePct) + "%)\n";
 
             string indent = new string(' ', liquid.displayName.Length + 2);
             string afterVolume = WaterScannerUIManager.FormatAmount((int)afterAmount);
@@ -912,8 +913,8 @@ internal static class WaterScannerForecast
                 ? Colorize(afterVolume, DirectionColor(machine, liquid.identifier, beforeAmount, afterAmount))
                 : afterVolume;
             string afterPctText = pctChanged
-                ? Colorize(afterPct.ToString("F2") + "%", DirectionColor(machine, liquid.identifier, beforePct, afterPct))
-                : afterPct.ToString("F2") + "%";
+                ? Colorize(FormatPct(afterPct) + "%", DirectionColor(machine, liquid.identifier, beforePct, afterPct))
+                : FormatPct(afterPct) + "%";
 
             contaminantTMP.text += indent + afterVolumeText + " (" + afterPctText + ")\n";
         }
@@ -931,6 +932,17 @@ internal static class WaterScannerForecast
                 contaminantTMP.text += "\n" + stageText + "\n";
             }
         }
+    }
+
+    private static string FormatPct(double pct)
+    {
+        string text = pct.ToString("F2");
+        if (pct > 0.0 && pct.ToString("F2", CultureInfo.InvariantCulture) == "0.00")
+        {
+            text = "~" + text;
+        }
+
+        return text;
     }
 
     private static string Colorize(string text, string hex)

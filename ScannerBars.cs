@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -319,13 +320,13 @@ internal static class ScannerBars
             bool changed = b != a || pctChanged;
 
             string percent = pctChanged
-                ? beforePct.ToString("0.00") + " % -> " + afterPct.ToString("0.00") + " %"
-                : afterPct.ToString("0.00") + " %";
+                ? FormatPct(beforePct) + " % -> " + FormatPct(afterPct) + " %"
+                : FormatPct(afterPct) + " %";
 
             // Size the percentage column from the widest possible text (the
             // range) so the bar length is the same whether or not this liquid
             // changes overnight.
-            string percentMeasure = beforePct.ToString("0.00") + " % -> " + afterPct.ToString("0.00") + " %";
+            string percentMeasure = FormatPct(beforePct) + " % -> " + FormatPct(afterPct) + " %";
 
             string amount = changed ? AmountText(b, a) : SingleAmount(b);
             string amountDisplay = b != a
@@ -738,6 +739,17 @@ internal static class ScannerBars
             value = ul;
             unit = "uL";
         }
+    }
+
+    private static string FormatPct(double pct)
+    {
+        string text = pct.ToString("0.00");
+        if (pct > 0.0 && pct.ToString("0.00", CultureInfo.InvariantCulture) == "0.00")
+        {
+            text = "~" + text;
+        }
+
+        return text;
     }
 
     private static long Total(Dictionary<string, long> parts)
