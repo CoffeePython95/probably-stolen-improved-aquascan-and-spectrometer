@@ -12,7 +12,8 @@ composition bars, and better scan targets to the water scanners.
   share, its projected change, and the remaining space. Bars group liquids by
   type: water, alcohol, chlorine, mineral, ingredients, contaminants, and a
   shared fallback colour. Small values and small changes keep a visible
-  minimum so they are not lost to rounding.
+  minimum so they are not lost to rounding; a substance removed completely is
+  drawn as red only, with no remaining part left over.
 - **Better scanner targets** - use the aquascan or composition spectrometer on
   a machine to scan the liquid inside, or on a tap to sample today's tap water.
   The water scanners also work on wine bottles.

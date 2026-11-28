@@ -519,12 +519,15 @@ internal static class ScannerBars
         // three minimum segments can never exceed the bar itself.
         float minPixel = Mathf.Min(pixel, width / 3f);
 
-        // Any component that is present gets at least half a placeholder block,
-        // so even minuscule amounts are visible. This also keeps a trace of the
-        // existing part next to a decrease prediction.
+        // Any component that is still present gets at least half a placeholder
+        // block, so even minuscule amounts are visible. This also keeps a trace
+        // of the existing part next to a decrease prediction. A component that
+        // was removed completely has no remaining part, so its whole before
+        // share becomes the red decrease instead.
         float blockAdvance = width / Mathf.Max(1, blockCount);
         float baseMinPixel = Mathf.Max(minPixel, blockAdvance * MinBaseBlockFraction);
-        float baseMin = bar.BeforePct > 0.0 ? Mathf.Min(baseMinPixel, width / 3f) : 0f;
+        bool fullyRemoved = bar.AfterPct <= 0.0;
+        float baseMin = bar.BeforePct > 0.0 && !fullyRemoved ? Mathf.Min(baseMinPixel, width / 3f) : 0f;
 
         // Very small predictions get a half-block minimum so the change is
         // comfortably visible without inflating larger changes.
@@ -578,7 +581,14 @@ internal static class ScannerBars
 
         if (blockCount >= 1)
         {
-            SetBarQuad(info, start, x0, x1, bottom, top, bar.BaseColor);
+            if (baseWidth > 0.0001f)
+            {
+                SetBarQuad(info, start, x0, x1, bottom, top, bar.BaseColor);
+            }
+            else
+            {
+                CollapseCharacter(info, info.characterInfo[start]);
+            }
         }
 
         if (blockCount >= 2)
