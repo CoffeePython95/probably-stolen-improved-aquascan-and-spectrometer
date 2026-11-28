@@ -319,14 +319,21 @@ internal static class ScannerBars
             bool pctChanged = Math.Abs(afterPct - beforePct) > 0.0001;
             bool changed = b != a || pctChanged;
 
-            string percent = pctChanged
-                ? FormatPct(beforePct) + " % -> " + FormatPct(afterPct) + " %"
-                : FormatPct(afterPct) + " %";
+            string beforePctText = FormatPct(beforePct);
+            string afterPctText = FormatPct(afterPct);
+            bool pctTextChanged = beforePctText != afterPctText;
+
+            // If the rounded percentages are identical, show one value and
+            // colour it to indicate the hidden change instead of printing
+            // "~0.00 % -> ~0.00 %".
+            string percent = pctChanged && pctTextChanged
+                ? beforePctText + " % -> " + afterPctText + " %"
+                : afterPctText + " %";
 
             // Size the percentage column from the widest possible text (the
             // range) so the bar length is the same whether or not this liquid
             // changes overnight.
-            string percentMeasure = FormatPct(beforePct) + " % -> " + FormatPct(afterPct) + " %";
+            string percentMeasure = beforePctText + " % -> " + afterPctText + " %";
 
             string amount = changed ? AmountText(b, a) : SingleAmount(b);
             string amountDisplay = b != a
