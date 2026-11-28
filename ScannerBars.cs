@@ -279,6 +279,7 @@ internal static class ScannerBars
         public double BeforePct;
         public double AfterPct;
         public bool Changed;
+        public bool PctChanged;
         public bool Increase;
     }
 
@@ -312,9 +313,10 @@ internal static class ScannerBars
 
             double beforePct = beforeTotal > 0 ? (double)b * 100.0 / beforeTotal : 0.0;
             double afterPct = afterTotal > 0 ? (double)a * 100.0 / afterTotal : 0.0;
-            bool changed = b != a || Math.Abs(afterPct - beforePct) > 0.0001;
+            bool pctChanged = Math.Abs(afterPct - beforePct) > 0.0001;
+            bool changed = b != a || pctChanged;
 
-            string percent = changed
+            string percent = pctChanged
                 ? beforePct.ToString("0.00") + " % -> " + afterPct.ToString("0.00") + " %"
                 : afterPct.ToString("0.00") + " %";
 
@@ -332,6 +334,7 @@ internal static class ScannerBars
                 BeforePct = beforePct,
                 AfterPct = afterPct,
                 Changed = changed,
+                PctChanged = pctChanged,
                 Increase = afterPct > beforePct
             });
 
@@ -362,14 +365,14 @@ internal static class ScannerBars
             {
                 BeforePct = entry.BeforePct,
                 AfterPct = entry.AfterPct,
-                Changed = entry.Changed,
+                Changed = entry.PctChanged,
                 Increase = entry.Increase,
                 BaseColor = ParseColor(baseHex)
             });
 
             float percentPos = PositionPct(contaminantTMP, entry.Percent, lineWidth);
             text.Append("<size=").Append(BarFontSize.ToString("0")).Append(">")
-                .Append(BuildBar(entry.BeforePct, entry.AfterPct, entry.Changed, entry.Increase, baseHex, barBlocks))
+                .Append(BuildBar(entry.BeforePct, entry.AfterPct, entry.PctChanged, entry.Increase, baseHex, barBlocks))
                 .Append("</size>")
                 .Append("<pos=").Append(percentPos.ToString("0.0")).Append("%>")
                 .Append(entry.Percent)
@@ -387,15 +390,15 @@ internal static class ScannerBars
 
     // The block string only reserves the exact old bar geometry and acts as a
     // fallback; ApplyPixelBars replaces its glyph quads with continuous bars.
-    private static string BuildBar(double beforePct, double afterPct, bool changed, bool increase, string baseHex, int barBlocks)
+    private static string BuildBar(double beforePct, double afterPct, bool pctChanged, bool increase, string baseHex, int barBlocks)
     {
         double lower = Math.Min(beforePct, afterPct);
         double upper = Math.Max(beforePct, afterPct);
 
         int normal = (int)Math.Round(lower / 100.0 * barBlocks);
-        int end = changed ? (int)Math.Round(upper / 100.0 * barBlocks) : normal;
+        int end = pctChanged ? (int)Math.Round(upper / 100.0 * barBlocks) : normal;
         int change = Math.Max(0, end - normal);
-        if (changed && change < 1)
+        if (pctChanged && change < 1)
         {
             change = 1;
         }
