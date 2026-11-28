@@ -79,7 +79,7 @@ This produces:
 
 ```text
 dist\ImprovedAquascanAndSpectrometer\                  unpacked mod folder
-dist\ImprovedAquascanAndSpectrometer-v1.0.0.zip       release archive
+dist\ImprovedAquascanAndSpectrometer-v1.0.1.zip       release archive
 ```
 
 To build, package and install directly into the local game:
