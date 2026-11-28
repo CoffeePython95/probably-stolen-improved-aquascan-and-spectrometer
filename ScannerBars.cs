@@ -36,6 +36,8 @@ internal static class ScannerBars
     private static readonly Color32 BadColor = new Color32(0xFF, 0x5A, 0x5A, 0xFF);
     private static readonly Color32 GreyColor = new Color32(0x45, 0x40, 0x4F, 0xFF);
 
+    private const double PctEpsilon = 0.000000001;
+
     private const float TextFontSize = 11f;
     private const float BarFontSize = 15f;
     private const float MinBaseBlockFraction = 0.5f;
@@ -316,7 +318,9 @@ internal static class ScannerBars
 
             double beforePct = beforeTotal > 0 ? (double)b * 100.0 / beforeTotal : 0.0;
             double afterPct = afterTotal > 0 ? (double)a * 100.0 / afterTotal : 0.0;
-            bool pctChanged = Math.Abs(afterPct - beforePct) > 0.0001;
+            // Any real percentage change should colour the value, even when it
+            // is too small to change the rounded text or show an arrow.
+            bool pctChanged = Math.Abs(afterPct - beforePct) > PctEpsilon;
             bool changed = b != a || pctChanged;
 
             string beforePctText = FormatPct(beforePct);

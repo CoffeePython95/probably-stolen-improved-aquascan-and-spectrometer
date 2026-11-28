@@ -20,6 +20,7 @@ internal static class WaterScannerForecast
 {
     private const string GreenHex = "6BE675";
     private const string DecreaseHex = "FF5A5A";
+    private const double PctEpsilon = 0.000000001;
 
     private static readonly HashSet<string> PurifierRemovedLast = new HashSet<string> { "mineral", "chemical_contaminant", "heavy_metal" };
 
@@ -902,7 +903,7 @@ internal static class WaterScannerForecast
             double afterPct = afterTotal > 0 ? (double)afterAmount * 100.0 / afterTotal : 0.0;
 
             bool volumeChanged = afterAmount != beforeAmount;
-            bool pctChanged = Math.Abs(afterPct - beforePct) > 0.0005;
+            bool pctChanged = Math.Abs(afterPct - beforePct) > PctEpsilon;
 
             string beforeVolume = WaterScannerUIManager.FormatAmount((int)beforeAmount);
             contaminantTMP.text += liquid.displayName + ": " + beforeVolume + " (" + FormatPct(beforePct) + "%)\n";
