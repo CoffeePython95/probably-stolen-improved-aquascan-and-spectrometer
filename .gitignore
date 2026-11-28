@@ -13,6 +13,13 @@ artifacts/
 # Local analysis artifacts
 docs/decompiled/
 
+# Third-party reference source (never commit)
+reference/
+
+# Local-only project notes and agent rules
+docs/internal/
+AGENTS.md
+
 # OS/editor noise
 Thumbs.db
 .DS_Store
