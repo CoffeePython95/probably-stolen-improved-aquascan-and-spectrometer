@@ -343,8 +343,12 @@ internal static class ScannerBars
             string amountDisplay = b != a
                 ? Colorize(amount, a > b ? GoodHex : BadHex)
                 : amount;
-            string percentDisplay = pctChanged
-                ? Colorize(percent, afterPct > beforePct ? GoodHex : BadHex)
+
+            // If the percentage itself did not change, use the volume direction
+            // so a real amount change still colours the displayed percentage.
+            bool percentIncreased = pctChanged ? afterPct > beforePct : a > b;
+            string percentDisplay = changed
+                ? Colorize(percent, percentIncreased ? GoodHex : BadHex)
                 : percent;
 
             entries.Add(new RowData
