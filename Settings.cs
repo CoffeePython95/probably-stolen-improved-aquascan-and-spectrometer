@@ -27,7 +27,7 @@ internal static class Settings
             true,
             ScannerSection,
             () => "Composition bars",
-            () => "Show the scanned liquid composition as bars. The part of the bar that changes overnight is coloured green (good) or red (bad), with a length proportional to the projected change.");
+            () => "Show the scanned liquid composition as bars. The part of the bar that changes overnight is coloured green (good) or red (bad), with a length proportional to the projected change. Colours group liquids by type: water, alcohol, chlorine, mineral, ingredients and contaminants.");
 
         scannerTargets = config.Define(
             "scanner_targets",

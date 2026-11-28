@@ -18,7 +18,7 @@ namespace ImprovedAquascanAndSpectrometer;
 internal static class WaterScannerForecast
 {
     private const string GreenHex = "6BE675";
-    private const string RedHex = "FF5A5A";
+    private const string DecreaseHex = "FF5A5A";
 
     private static readonly HashSet<string> PurifierRemovedLast = new HashSet<string> { "mineral", "chemical_contaminant", "heavy_metal" };
 
@@ -968,6 +968,6 @@ internal static class WaterScannerForecast
     private static string DirectionColor(GameItem machine, string id, double before, double after)
     {
         bool good = (after > before) == IsIncreaseGood(machine, id);
-        return good ? GreenHex : RedHex;
+        return good ? GreenHex : DecreaseHex;
     }
 }
