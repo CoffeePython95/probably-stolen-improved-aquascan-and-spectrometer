@@ -275,7 +275,9 @@ internal static class ScannerBars
         public string Identifier;
         public string Name;
         public string Amount;
+        public string AmountDisplay;
         public string Percent;
+        public string PercentDisplay;
         public double BeforePct;
         public double AfterPct;
         public bool Changed;
@@ -325,12 +327,22 @@ internal static class ScannerBars
             // changes overnight.
             string percentMeasure = beforePct.ToString("0.00") + " % -> " + afterPct.ToString("0.00") + " %";
 
+            string amount = changed ? AmountText(b, a) : SingleAmount(b);
+            string amountDisplay = b != a
+                ? ColorizeAfterArrow(amount, a > b ? GoodHex : BadHex)
+                : amount;
+            string percentDisplay = pctChanged
+                ? ColorizeAfterArrow(percent, afterPct > beforePct ? GoodHex : BadHex)
+                : percent;
+
             entries.Add(new RowData
             {
                 Identifier = liquid.identifier,
                 Name = liquid.displayName,
-                Amount = changed ? AmountText(b, a) : SingleAmount(b),
+                Amount = amount,
+                AmountDisplay = amountDisplay,
                 Percent = percent,
+                PercentDisplay = percentDisplay,
                 BeforePct = beforePct,
                 AfterPct = afterPct,
                 Changed = changed,
@@ -357,7 +369,7 @@ internal static class ScannerBars
             float amountPos = PositionPct(contaminantTMP, entry.Amount, lineWidth);
             text.Append(entry.Name)
                 .Append("<pos=").Append(amountPos.ToString("0.0")).Append("%>")
-                .Append(entry.Amount)
+                .Append(entry.AmountDisplay)
                 .Append('\n');
 
             string baseHex = BaseHex(entry.Identifier);
@@ -375,7 +387,7 @@ internal static class ScannerBars
                 .Append(BuildBar(entry.BeforePct, entry.AfterPct, entry.PctChanged, entry.Increase, baseHex, barBlocks))
                 .Append("</size>")
                 .Append("<pos=").Append(percentPos.ToString("0.0")).Append("%>")
-                .Append(entry.Percent)
+                .Append(entry.PercentDisplay)
                 .Append('\n');
         }
 
@@ -789,6 +801,18 @@ internal static class ScannerBars
     private static string Block(string hex, int count)
     {
         return count > 0 ? Colorize(new string(BarBlock, count), hex) : "";
+    }
+
+    private static string ColorizeAfterArrow(string text, string hex)
+    {
+        int arrow = text.IndexOf(" -> ", StringComparison.Ordinal);
+        if (arrow < 0)
+        {
+            return text;
+        }
+
+        int valueStart = arrow + 4;
+        return text.Substring(0, valueStart) + Colorize(text.Substring(valueStart), hex);
     }
 
     private static string Colorize(string text, string hex)
