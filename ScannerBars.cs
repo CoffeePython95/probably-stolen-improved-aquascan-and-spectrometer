@@ -329,10 +329,10 @@ internal static class ScannerBars
 
             string amount = changed ? AmountText(b, a) : SingleAmount(b);
             string amountDisplay = b != a
-                ? ColorizeAfterArrow(amount, a > b ? GoodHex : BadHex)
+                ? Colorize(amount, a > b ? GoodHex : BadHex)
                 : amount;
             string percentDisplay = pctChanged
-                ? ColorizeAfterArrow(percent, afterPct > beforePct ? GoodHex : BadHex)
+                ? Colorize(percent, afterPct > beforePct ? GoodHex : BadHex)
                 : percent;
 
             entries.Add(new RowData
@@ -801,18 +801,6 @@ internal static class ScannerBars
     private static string Block(string hex, int count)
     {
         return count > 0 ? Colorize(new string(BarBlock, count), hex) : "";
-    }
-
-    private static string ColorizeAfterArrow(string text, string hex)
-    {
-        int arrow = text.IndexOf(" -> ", StringComparison.Ordinal);
-        if (arrow < 0)
-        {
-            return text;
-        }
-
-        int valueStart = arrow + 4;
-        return text.Substring(0, valueStart) + Colorize(text.Substring(valueStart), hex);
     }
 
     private static string Colorize(string text, string hex)
