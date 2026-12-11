@@ -44,7 +44,7 @@ No build tools are needed.
 4. Start the game, open **Mods**, trust/enable
    **Improved Aquascan & Spectrometer**, and restart.
 
-The mod targets **Probably Stolen 0.46D**.
+The mod targets **Probably Stolen 1.0.1.5**.
 
 ## Usage
 
